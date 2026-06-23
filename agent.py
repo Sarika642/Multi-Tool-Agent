@@ -81,7 +81,7 @@ messages = [
     }
 ]
 
-print("🤖 Groq Agent Started")
+print("Groq Agent Started")
 print("Type 'exit' to quit")
 
 while True:
@@ -116,7 +116,7 @@ while True:
         if parsed_response.get("step") == "plan":
 
             print(
-                f"🧠 PLAN: {parsed_response.get('content')}"
+                f"PLAN: {parsed_response.get('content')}"
             )
             continue
 
@@ -126,7 +126,7 @@ while True:
             tool_input = parsed_response.get("input")
 
             print(
-                f"🛠 ACTION: {tool_name}({tool_input})"
+                f"ACTION: {tool_name}({tool_input})"
             )
 
             if tool_name in available_tools:
@@ -134,7 +134,7 @@ while True:
                 output = available_tools[tool_name](tool_input)
 
                 print(
-                    f"👀 OBSERVE: {output}"
+                    f"OBSERVE: {output}"
                 )
 
                 messages.append({
@@ -150,7 +150,7 @@ while True:
         elif parsed_response.get("step") == "output":
 
             print(
-                f"🤖 OUTPUT: {parsed_response.get('content')}"
+                f"OUTPUT: {parsed_response.get('content')}"
             )
 
             break
